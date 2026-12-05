@@ -1,10 +1,18 @@
 from pypdf import PdfReader, PdfWriter
+from pathlib import Path
+
+folder = Path(r"D:\Lenovo\D\Python\Misc")
 writer = PdfWriter()
 
-for pdf in ["a.pdf", "b.pdf"]:
+pdf_files = [
+    folder / "a.pdf",
+    folder / "b.pdf",s
+]
+
+for pdf in pdf_files:
     reader = PdfReader(pdf)
     for page in reader.pages:
         writer.add_page(page)
 
-with open("merged.pdf", "wb") as f:
+with open(folder / "doc.pdf", "wb") as f:
     writer.write(f)
